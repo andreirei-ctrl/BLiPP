@@ -1,0 +1,499 @@
+
+/* ============================================ */
+/* BLiPP C3 Dashboard - Full Updated CSS */
+/* ============================================ */
+
+/* ================= GLOBAL ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+ }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ================= STATUS BAR ================= */
+.statusbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1rem 2rem;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    background: rgba(20, 20, 30, 0.6);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.statusbar .left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(45deg, #00d4ff, #00ff88);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff6b6b;
+    margin-right: 0.5rem;
+    animation: pulse-red 2s infinite;
+}
+
+.status-dot.connected {
+    background: #00ff88;
+    animation: pulse-green 2s infinite;
+}
+
+.status-dot.reconnecting {
+    background: #ffd700;
+    animation: pulse-yellow 1.5s infinite;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(0, 255, 136, .7); }
+    70% { box-shadow: 0 0 0 12px rgba(0, 255, 136, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
+}
+
+@keyframes pulse-red {
+    0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, .7); }
+    70% { box-shadow: 0 0 0 12px rgba(255, 107, 107, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+}
+
+@keyframes pulse-yellow {
+    0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, .7); }
+    70% { box-shadow: 0 0 0 12px rgba(255, 215, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+}
+
+/* ================= CONNECTION MODE ================= */
+.conn-mode {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0 1rem;
+}
+
+.conn-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+
+    cursor: pointer;
+    font-size: 0.85rem;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    transition: all 0.25s ease;
+}
+
+.conn-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+}
+
+.conn-btn.active {
+    background: linear-gradient(135deg, #00d4ff, #00ff88);
+    color: #000;
+    border-color: transparent;
+    box-shadow: 0 0 12px rgba(0, 255, 180, 0.5);
+}
+
+.conn-btn i {
+    font-size: 1rem;
+}
+
+/* ================= CONNECT BUTTON ================= */
+.connect-btn {
+    padding: 0.7rem 1.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    border: none;
+    cursor: pointer;
+
+    background: linear-gradient(135deg, #00d4ff, #00ff88);
+    color: #000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    transition: all .25s ease;
+}
+
+.connect-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 30px rgba(0, 255, 200, 0.3);
+}
+
+.connect-btn:active {
+    transform: scale(0.96);
+}
+
+.connect-btn.connected {
+    background: linear-gradient(135deg, #00ff88, #00cc66);
+}
+
+/* ================= DASHBOARD ================= */
+.dashboard {
+    padding: 140px 20px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+
+    background: linear-gradient(45deg, #00d4ff, #00ff88);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ================= CARDS ================= */
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    backdrop-filter: blur(20px);
+    transition: all .3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+.card.connected {
+    border-color: #00ff88;
+    box-shadow: 0 20px 40px rgba(0, 255, 136, .2);
+    animation: cardGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes cardGlow {
+    from { box-shadow: 0 0 10px rgba(0, 255, 136, 0.2); }
+    to { box-shadow: 0 0 25px rgba(0, 255, 136, 0.4); }
+}
+
+/* ================= INDICATORS ================= */
+.status-ind {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    background: #ff6b6b;
+}
+
+.status-ind.connected {
+    background: #00ff88;
+    box-shadow: 0 0 20px rgba(0, 255, 136, .6);
+    animation: pulse-green 2s infinite;
+}
+
+/* ================= BATTERY ================= */
+.battery-bar {
+    height: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    margin-top: 1rem;
+    overflow: hidden;
+}
+
+.battery-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff88, #00cc66);
+    transition: width .8s ease;
+    border-radius: 8px;
+    position: relative;
+}
+
+.battery-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent);
+    animation: batteryFlow 2s infinite;
+}
+
+@keyframes batteryFlow {
+    100% { left: 100%; }
+}
+
+/* ================= CONTROLS ================= */
+.controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    margin: 3rem 0;
+}
+
+.ctrl-btn {
+    height: 90px;
+    border: none;
+    border-radius: 18px;
+
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    text-transform: uppercase;
+
+    position: relative;
+    overflow: hidden;
+
+    transition: all 0.2s;
+}
+
+.ctrl-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
+    transition: left .5s;
+}
+
+.ctrl-btn:hover::before {
+    left: 100%;
+}
+
+.ctrl-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+}
+
+.ctrl-btn:active {
+    transform: scale(.95);
+}
+
+/* ================= BUTTON COLORS ================= */
+.beep { background: linear-gradient(135deg, #00ff88, #00cc66); color: #000; }
+.stop { background: linear-gradient(135deg, #666, #555); color: white; }
+.poweron { background: linear-gradient(135deg, #00ff88, #00cc66); color: #000; }
+.poweroff { background: linear-gradient(135deg, #ff6b6b, #ff5252); color: white; }
+.alert { background: linear-gradient(135deg, #00d4ff, #0099cc); color: white; }
+.refresh { background: linear-gradient(135deg, #ffd700, #ffed4e); color: #000; }
+.led { background: linear-gradient(135deg, #ffb400, #ffdd55); color: #000; }
+
+/* ================= MAP ================= */
+#map {
+    height: 500px;
+    border-radius: 25px;
+    border: 2px solid rgba(255,255,255,0.1);
+    margin: 2rem 0;
+    box-shadow: 0 0 40px rgba(0,255,150,0.15);
+}
+
+/* ================= SIGNAL ================= */
+.bars {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    margin-top: 6px;
+}
+
+.bars span {
+    width: 6px;
+    height: 10px;
+    background: #555;
+    border-radius: 2px;
+    transition: all .3s ease;
+}
+
+.bars span:nth-child(2) { height: 14px; }
+.bars span:nth-child(3) { height: 18px; }
+.bars span:nth-child(4) { height: 22px; }
+
+.bars span.active {
+    background: #00ff88;
+    box-shadow: 0 0 6px rgba(0,255,136,0.7);
+}
+
+/* ================= TOAST ================= */
+.toast {
+    position: fixed;
+    top: 120px;
+    right: 20px;
+
+    min-width: 220px;
+    padding: 1rem 1.5rem;
+
+    border-radius: 12px;
+    font-weight: 600;
+
+    z-index: 10000;
+
+    opacity: 0;
+    transform: translateX(120%);
+    transition: all .4s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.toast.success {
+    background: linear-gradient(135deg, #00ff88, #00cc66);
+    color: #000;
+}
+
+.toast.error {
+    background: linear-gradient(135deg, #ff6b6b, #ff5252);
+    color: #fff;
+}
+
+/* ================= LOADING ================= */
+.loading {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.loading::after {
+    content: "Connecting to ESP32...";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    background: rgba(0,0,0,0.85);
+    padding: 1rem 2rem;
+
+    border-radius: 12px;
+    font-weight: 600;
+    color: #00ff88;
+
+    z-index: 9999;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .statusbar {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 1rem;
+    }
+
+    .statusbar .left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+    }
+
+    .logo {
+        font-size: 1.3rem;
+    }
+
+    .connect-btn {
+        font-size: 0.8rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .controls {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #map {
+        height: 350px;
+    }
+}
+
+/* ================= LIGHT MODE ================= */
+body.light-mode {
+    background: #f5f7fa;
+    color: #111;
+}
+
+body.light-mode .statusbar {
+    background: rgba(255,255,255,0.8);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+body.light-mode .card {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.08);
+    color: #111;
+}
+
+body.light-mode .title {
+    background: linear-gradient(45deg, #0077ff, #00cc88);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+body.light-mode .ctrl-btn.stop {
+    background: linear-gradient(135deg, #888, #666);
+}
+
+body.light-mode .battery-bar {
+    background: rgba(0,0,0,0.1);
+}
+
+body.light-mode #map {
+    border: 2px solid rgba(0,0,0,0.1);
+}
+
